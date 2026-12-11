@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- LAB ONLY. Deletes every identity that has a Meridian HR account, so the HR feed can be
+     re-aggregated after the identity-naming fix (duplicate display names had merged 167 people).
+     Never deletes spadmin or protected identities. Run from the iiq console: rule Reset-HR-Identities -->
+<Rule language="beanshell" name="Reset-HR-Identities">
+  <Description>Lab reset: delete identities correlated to Meridian HR (spadmin and protected identities are skipped).</Description>
+  <Source><![CDATA[
+    import sailpoint.object.*;
+    import sailpoint.api.Terminator;
+    import java.util.*;
+
+    QueryOptions qo = new QueryOptions();
+    qo.addFilter(Filter.eq("application.name", "Meridian HR"));
+    qo.setDistinct(true);
+    Set ids = new HashSet();
+    Iterator it = context.search(Link.class, qo, "identity.id");
+    while (it.hasNext()) {
+      Object[] row = (Object[]) it.next();
+      ids.add(row[0]);
+    }
+
+    Terminator term = new Terminator(context);
+    int deleted = 0;
+    int skipped = 0;
+    Iterator idIt = ids.iterator();
+    while (idIt.hasNext()) {
+      Identity ident = context.getObjectById(Identity.class, (String) idIt.next());
+      if (ident == null) continue;
+      if ("spadmin".equals(ident.getName()) || ident.isProtected()) { skipped++; continue; }
+      term.deleteObject(ident);
+      deleted++;
+      if (deleted % 250 == 0) { context.commitTransaction(); context.decache(); }
+    }
+    context.commitTransaction();
+    return "Deleted " + deleted + " HR identities, skipped " + skipped;
+  ]]></Source>
+</Rule>

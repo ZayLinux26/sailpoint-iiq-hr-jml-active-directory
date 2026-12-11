@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Meridian AD account create policy (provisioning form).
+     Loaded into the "Meridian AD" application by rule Set-AD-Create-Policy (file 12).
+     No passwords or secrets in this file: the initial password is random per user. -->
+<Form name="Meridian AD - Create Account" objectType="account" type="Create">
+  <Attributes>
+    <Map>
+      <entry key="pageTitle" value="Meridian AD - Create Account"/>
+    </Map>
+  </Attributes>
+  <Field displayName="Distinguished Name" name="distinguishedName" type="string">
+    <Script>
+      <Source><![CDATA[
+// CN = "Display Name (E01234)" so duplicate names never collide; escape DN special characters
+dispName = identity.getDisplayName();
+if (dispName == null) dispName = identity.getName();
+rawCn = dispName + " (" + String.valueOf(identity.getAttribute("employeeID")) + ")";
+special = "\\,+\"<>;=";
+sbCn = new StringBuilder();
+for (i = 0; i < rawCn.length(); i++) {
+  ch = rawCn.charAt(i);
+  if (special.indexOf(ch) >= 0) sbCn.append('\\');
+  sbCn.append(ch);
+}
+return "CN=" + sbCn.toString() + ",OU=People,OU=IIQ-Managed,DC=meridian,DC=lab";
+]]></Source>
+    </Script>
+  </Field>
+  <Field displayName="sAMAccountName" name="sAMAccountName" type="string">
+    <Script>
+      <Source><![CDATA[
+// first initial + last name (letters only, max 15) + employee ID digits, e.g. ehart01001
+fn = identity.getFirstname() == null ? "" : identity.getFirstname();
+ln = identity.getLastname() == null ? "" : identity.getLastname();
+samBase = ((fn.length() > 0 ? fn.substring(0, 1) : "") + ln).toLowerCase().replaceAll("[^a-z]", "");
+if (samBase.length() > 15) samBase = samBase.substring(0, 15);
+samVal = samBase + String.valueOf(identity.getAttribute("employeeID")).replaceAll("[^0-9]", "");
+return samVal;
+]]></Source>
+    </Script>
+  </Field>
+  <Field displayName="User Principal Name" name="userPrincipalName" type="string">
+    <Script>
+      <Source><![CDATA[
+// first initial + last name (letters only, max 15) + employee ID digits, e.g. ehart01001
+fn = identity.getFirstname() == null ? "" : identity.getFirstname();
+ln = identity.getLastname() == null ? "" : identity.getLastname();
+samBase = ((fn.length() > 0 ? fn.substring(0, 1) : "") + ln).toLowerCase().replaceAll("[^a-z]", "");
+if (samBase.length() > 15) samBase = samBase.substring(0, 15);
+samVal = samBase + String.valueOf(identity.getAttribute("employeeID")).replaceAll("[^0-9]", "");
+return samVal + "@meridian.lab";
+]]></Source>
+    </Script>
+  </Field>
+  <Field displayName="Initial Password" name="password" type="secret">
+    <Script>
+      <Source><![CDATA[
+// random 20-char initial password, never stored in config
+pwUpper = "ABCDEFGHJKLMNPQRSTUVWXYZ"; pwLower = "abcdefghijkmnopqrstuvwxyz"; pwDigit = "23456789"; pwSym = "!@#%*-_=+";
+pwAll = pwUpper + pwLower + pwDigit + pwSym;
+rnd = new java.security.SecureRandom();
+pwSb = new StringBuilder();
+pwSb.append(pwUpper.charAt(rnd.nextInt(pwUpper.length())));
+pwSb.append(pwLower.charAt(rnd.nextInt(pwLower.length())));
+pwSb.append(pwDigit.charAt(rnd.nextInt(pwDigit.length())));
+pwSb.append(pwSym.charAt(rnd.nextInt(pwSym.length())));
+for (j = 0; j < 16; j++) pwSb.append(pwAll.charAt(rnd.nextInt(pwAll.length())));
+return pwSb.toString();
+]]></Source>
+    </Script>
+  </Field>
+  <Field displayName="First Name" name="givenName" type="string">
+    <Script><Source>return identity.getFirstname();</Source></Script>
+  </Field>
+  <Field displayName="Last Name" name="sn" type="string">
+    <Script><Source>return identity.getLastname();</Source></Script>
+  </Field>
+  <Field displayName="Display Name" name="displayName" type="string">
+    <Script><Source>return identity.getDisplayName();</Source></Script>
+  </Field>
+  <Field displayName="Email" name="mail" type="string">
+    <Script><Source>return identity.getEmail();</Source></Script>
+  </Field>
+  <Field displayName="Employee ID" name="employeeID" type="string">
+    <Script><Source>return identity.getAttribute("employeeID");</Source></Script>
+  </Field>
+  <Field displayName="Department" name="department" type="string">
+    <Script><Source>return identity.getAttribute("department");</Source></Script>
+  </Field>
+  <Field displayName="Title" name="title" type="string">
+    <Script><Source>return identity.getAttribute("jobTitle");</Source></Script>
+  </Field>
+  <Field displayName="Description" name="description" type="string">
+    <Script><Source>return "Created by SailPoint IIQ (Joiner)";</Source></Script>
+  </Field>
+</Form>

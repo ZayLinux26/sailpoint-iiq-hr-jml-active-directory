@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Leaver lifecycle event pieces.
+     1. Rule "Meridian Leaver - Trigger": fires when an identity goes from active to inactive
+        (HR status Terminated -> Inactive via rule "Meridian HR - Inactive From Status").
+     2. Workflow "Meridian Leaver": disables the Meridian AD account, stamps the description,
+        and moves it to OU=Disabled,OU=IIQ-Managed. Group removal is done by the role engine
+        (Birthright roles only match active identities), so the workflow does not touch memberOf.
+     The lifecycle event itself (Setup > Lifecycle Events) ties the rule to the workflow. -->
+<sailpoint>
+  <Rule language="beanshell" name="Meridian Leaver - Trigger" type="IdentityTrigger">
+    <Description>True when an identity changes from active to inactive.</Description>
+    <Source><![CDATA[
+if (previousIdentity == null || newIdentity == null) return false;
+return !previousIdentity.isInactive() && newIdentity.isInactive();
+]]></Source>
+  </Rule>
+  <Workflow explicitTransitions="true" name="Meridian Leaver" type="IdentityLifecycle">
+    <Variable input="true" name="identityName"/>
+    <Variable input="true" name="trigger"/>
+    <Variable input="true" name="event"/>
+    <Variable name="leaverResult" output="true"/>
+    <Step icon="Start" name="Start">
+      <Transition to="Disable and move AD account"/>
+    </Step>
+    <Step name="Disable and move AD account" resultVariable="leaverResult">
+      <Script>
+        <Source><![CDATA[
+import sailpoint.object.*;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+import sailpoint.api.Provisioner;
+import java.text.SimpleDateFormat;
+
+String disabledOu = "OU=Disabled,OU=IIQ-Managed,DC=meridian,DC=lab";
+Identity id = context.getObjectByName(Identity.class, identityName);
+if (id == null) return "identity not found: " + identityName;
+StringBuilder out = new StringBuilder();
+String stamp = new SimpleDateFormat("yyyy-MM-dd").format(new java.util.Date());
+
+for (Object o : id.getLinks()) {
+  Link link = (Link) o;
+  if (!"Meridian AD".equals(link.getApplicationName())) continue;
+  String dn = link.getNativeIdentity();
+
+  // 1. disable (while the DN is still the old one)
+  ProvisioningPlan p1 = new ProvisioningPlan();
+  p1.setIdentity(id);
+  p1.add(new AccountRequest(AccountRequest.Operation.Disable, "Meridian AD", null, dn));
+  new Provisioner(context).execute(p1);
+
+  // 2. stamp description and move to the Disabled OU
+  ProvisioningPlan p2 = new ProvisioningPlan();
+  p2.setIdentity(id);
+  AccountRequest mv = new AccountRequest(AccountRequest.Operation.Modify, "Meridian AD", null, dn);
+  mv.add(new AttributeRequest("description", ProvisioningPlan.Operation.Set, "Disabled by SailPoint IIQ (Leaver) " + stamp));
+  mv.add(new AttributeRequest("AC_NewParent", ProvisioningPlan.Operation.Set, disabledOu));
+  p2.add(mv);
+  new Provisioner(context).execute(p2);
+  out.append("Disabled and moved " + dn + "; ");
+}
+if (out.length() == 0) out.append("no Meridian AD account");
+return out.toString();
+]]></Source>
+      </Script>
+      <Transition to="Stop"/>
+    </Step>
+    <Step icon="Stop" name="Stop"/>
+  </Workflow>
+</sailpoint>

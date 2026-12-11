@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Replaces the template's account Create policy on "Meridian AD" with
+     config/11-meridian-ad-create-account-form.xml. Run from iiq console:
+     rule Set-AD-Create-Policy -->
+<Rule language="beanshell" name="Set-AD-Create-Policy">
+  <Source><![CDATA[
+import sailpoint.object.*;
+import sailpoint.tools.Util;
+import sailpoint.tools.xml.XMLObjectFactory;
+import java.util.*;
+
+String xml = Util.readFile("/opt/iiq-hr/ad-create-form.xml");
+Form newForm = (Form) XMLObjectFactory.getInstance().parseXml(context, xml, false);
+Application app = context.getObjectByName(Application.class, "Meridian AD");
+if (app == null) return "Application Meridian AD not found";
+
+StringBuilder out = new StringBuilder();
+List keep = new ArrayList();
+List forms = app.getProvisioningForms();
+if (forms != null) {
+  for (Object o : forms) {
+    Form f = (Form) o;
+    if (f.getType() == Form.Type.Create && !"group".equals(f.getObjectType())) {
+      out.append("Removed template create form: " + f.getName() + "\n");
+    } else {
+      keep.add(f);
+    }
+  }
+}
+keep.add(newForm);
+app.setProvisioningForms(keep);
+context.saveObject(app);
+context.commitTransaction();
+out.append("Added: " + newForm.getName() + " (forms on app now: " + keep.size() + ")");
+return out.toString();
+]]></Source>
+</Rule>

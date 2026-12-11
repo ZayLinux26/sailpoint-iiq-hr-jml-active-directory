@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Copies every identity-attribute source mapping that reads from "Meridian HR" so it also reads from
+     "Cedarline HR" (same column names). Saves ~15 GUI edits. Safe to re-run. Console: rule Copy-HR-Mappings -->
+<Rule language="beanshell" name="Copy-HR-Mappings">
+  <Source><![CDATA[
+import sailpoint.object.*;
+import java.util.*;
+
+fromApp = context.getObjectByName(Application.class, "Meridian HR");
+toApp = context.getObjectByName(Application.class, "Cedarline HR");
+if (toApp == null) return "Cedarline HR not found";
+oc = context.getObjectByName(ObjectConfig.class, "Identity");
+out = new StringBuilder();
+added = 0;
+for (Object o : oc.getObjectAttributes()) {
+  oa = (ObjectAttribute) o;
+  srcs = oa.getSources();
+  if (srcs == null) continue;
+  newList = new ArrayList(srcs);
+  for (Object s0 : srcs) {
+    s = (AttributeSource) s0;
+    if (s.getApplication() == null || !"Meridian HR".equals(s.getApplication().getName())) continue;
+    dup = false;
+    for (Object t0 : srcs) {
+      t = (AttributeSource) t0;
+      if (t.getApplication() != null && "Cedarline HR".equals(t.getApplication().getName())) dup = true;
+    }
+    if (dup) continue;
+    ns = new AttributeSource();
+    ns.setApplication(toApp);
+    ns.setName(s.getName());
+    ns.setRule(s.getRule());
+    newList.add(ns);
+    added++;
+    out.append(oa.getName() + " <- Cedarline HR:" + (s.getName() != null ? s.getName() : "rule " + (s.getRule() != null ? s.getRule().getName() : "")) + "\n");
+  }
+  if (newList.size() != srcs.size()) oa.setSources(newList);
+}
+context.saveObject(oc);
+context.commitTransaction();
+out.append("Added " + added + " source mappings");
+return out.toString();
+]]></Source>
+</Rule>

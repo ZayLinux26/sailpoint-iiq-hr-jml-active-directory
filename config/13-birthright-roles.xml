@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+  <Bundle displayName="AD - Clinical Operations" name="AD - Clinical Operations" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Clinical-Operations on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Clinical-Operations,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Customer Support" name="AD - Customer Support" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Customer-Support on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Customer-Support,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Executive" name="AD - Executive" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Executive on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Executive,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Facilities" name="AD - Facilities" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Facilities on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Facilities,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Finance" name="AD - Finance" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Finance on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Finance,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Human Resources" name="AD - Human Resources" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Human-Resources on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Human-Resources,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Identity Security" name="AD - Identity Security" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Identity-Security on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Identity-Security,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Infrastructure" name="AD - Infrastructure" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Infrastructure on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Infrastructure,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Internal Audit" name="AD - Internal Audit" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Internal-Audit on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Internal-Audit,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Legal and Compliance" name="AD - Legal and Compliance" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Legal-and-Compliance on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Legal-and-Compliance,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Patient Access" name="AD - Patient Access" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Patient-Access on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Patient-Access,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Payments Apps" name="AD - Payments Apps" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Payments-Apps on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Payments-Apps,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Pharmacy" name="AD - Pharmacy" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Pharmacy on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Pharmacy,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Revenue Cycle" name="AD - Revenue Cycle" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Revenue-Cycle on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Revenue-Cycle,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Sales and Marketing" name="AD - Sales and Marketing" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Sales-and-Marketing on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Sales-and-Marketing,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="AD - Service Desk" name="AD - Service Desk" type="it">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="AD group IIQ-Dept-Service-Desk on Meridian AD"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Profiles>
+      <Profile>
+        <ApplicationRef><Reference class="sailpoint.object.Application" name="Meridian AD"/></ApplicationRef>
+        <Constraints>
+          <Filter operation="CONTAINS_ALL" property="memberOf">
+            <Value><List><String>CN=IIQ-Dept-Service-Desk,OU=Groups,OU=IIQ-Managed,DC=meridian,DC=lab</String></List></Value>
+          </Filter>
+        </Constraints>
+      </Profile>
+    </Profiles>
+  </Bundle>
+  <Bundle displayName="Birthright - Clinical Operations" name="Birthright - Clinical Operations" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Clinical Operations staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Clinical Operations"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Clinical Operations".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Customer Support" name="Birthright - Customer Support" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Customer Support staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Customer Support"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Customer Support".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Executive" name="Birthright - Executive" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Executive staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Executive"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Executive".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Facilities" name="Birthright - Facilities" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Facilities staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Facilities"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Facilities".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Finance" name="Birthright - Finance" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Finance staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Finance"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Finance".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Human Resources" name="Birthright - Human Resources" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Human Resources staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Human Resources"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Human Resources".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Identity Security" name="Birthright - Identity Security" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Identity Security staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Identity Security"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Identity Security".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Infrastructure" name="Birthright - Infrastructure" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Infrastructure staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Infrastructure"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Infrastructure".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Internal Audit" name="Birthright - Internal Audit" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Internal Audit staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Internal Audit"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Internal Audit".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Legal and Compliance" name="Birthright - Legal and Compliance" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Legal and Compliance staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Legal and Compliance"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Legal and Compliance".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Patient Access" name="Birthright - Patient Access" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Patient Access staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Patient Access"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Patient Access".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Payments Apps" name="Birthright - Payments Apps" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Payments Apps staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Payments Apps"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Payments Apps".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Pharmacy" name="Birthright - Pharmacy" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Pharmacy staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Pharmacy"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Pharmacy".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Revenue Cycle" name="Birthright - Revenue Cycle" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Revenue Cycle staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Revenue Cycle"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Revenue Cycle".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Sales and Marketing" name="Birthright - Sales and Marketing" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Sales and Marketing staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Sales and Marketing"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Sales and Marketing".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+  <Bundle displayName="Birthright - Service Desk" name="Birthright - Service Desk" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access for active Service Desk staff. Assigned automatically from the HR department."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+    <Requirements>
+      <Reference class="sailpoint.object.Bundle" name="AD - Service Desk"/>
+    </Requirements>
+    <Selector>
+      <IdentitySelector>
+        <Script>
+          <Source>return "Service Desk".equals(identity.getAttribute("department")) &amp;&amp; !identity.isInactive();</Source>
+        </Script>
+      </IdentitySelector>
+    </Selector>
+  </Bundle>
+</sailpoint>

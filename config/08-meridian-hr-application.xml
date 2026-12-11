@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Application PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Meridian HR: authoritative HR source for IIQ (Repo 4). Reads the 4,500-person CSV made by 07-generate-hr-feed.py -->
+<!-- displayAttribute is employeeId on purpose: IIQ names new identities from it. With displayName, 167 people who shared a name with someone were merged into that person (README, What broke #1). -->
+<Application authoritative="true" connector="sailpoint.connector.DelimitedFileConnector"
+             featuresString="DIRECT_PERMISSIONS, NO_RANDOM_ACCESS, DISCOVER_SCHEMA"
+             icon="enterpriseIcon" name="Meridian HR" type="DelimitedFile">
+  <Attributes>
+    <Map>
+      <entry key="file" value="/opt/iiq-hr/meridian_hr_feed.csv"/>
+      <entry key="filetransport" value="local"/>
+      <entry key="delimiter" value=","/>
+      <entry key="hasHeader" value="true"/>
+      <entry key="parseType" value="delimited"/>
+      <entry key="filterEmptyRecords" value="true"/>
+      <entry key="mergeRows" value="false"/>
+      <entry key="stopIfLineHasWrongColumnLength" value="true"/>
+      <entry key="partitionMode" value="auto"/>
+      <entry key="templateApplication" value="DelimitedFile Template"/>
+      <entry key="sysDescriptions">
+        <value>
+          <Map>
+            <entry key="en_US" value="Authoritative HR feed for Meridian Health Partners (synthetic, 4,500 people)."/>
+          </Map>
+        </value>
+      </entry>
+    </Map>
+  </Attributes>
+  <Owner>
+    <Reference class="sailpoint.object.Identity" name="spadmin"/>
+  </Owner>
+  <Schemas>
+    <Schema displayAttribute="employeeId" identityAttribute="employeeId" nativeObjectType="account" objectType="account">
+        <AttributeDefinition name="employeeId" type="string"/>
+        <AttributeDefinition name="firstName" type="string"/>
+        <AttributeDefinition name="lastName" type="string"/>
+        <AttributeDefinition name="displayName" type="string"/>
+        <AttributeDefinition name="email" type="string"/>
+        <AttributeDefinition name="department" type="string"/>
+        <AttributeDefinition name="jobTitle" type="string"/>
+        <AttributeDefinition name="jobCode" type="string"/>
+        <AttributeDefinition name="location" type="string"/>
+        <AttributeDefinition name="costCenter" type="string"/>
+        <AttributeDefinition name="managerId" type="string"/>
+        <AttributeDefinition name="employeeType" type="string"/>
+        <AttributeDefinition name="status" type="string"/>
+        <AttributeDefinition name="hireDate" type="string"/>
+        <AttributeDefinition name="terminationDate" type="string"/>
+        <AttributeDefinition name="company" type="string"/>
+    </Schema>
+  </Schemas>
+</Application>

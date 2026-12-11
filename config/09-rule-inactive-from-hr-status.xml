@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Identity attribute rule: sets the IIQ "Inactive" flag from the Meridian HR status column.
+     Terminated = inactive. Active and Leave of Absence stay active (leave keeps access in this design). -->
+<Rule language="beanshell" name="Meridian HR - Inactive From Status" type="IdentityAttribute">
+  <Description>Returns true when the Meridian HR account's status is Terminated.</Description>
+  <Source><![CDATA[
+    if (link == null) return Boolean.FALSE;
+    Object status = link.getAttribute("status");
+    return Boolean.valueOf("Terminated".equalsIgnoreCase(String.valueOf(status)));
+  ]]></Source>
+</Rule>
